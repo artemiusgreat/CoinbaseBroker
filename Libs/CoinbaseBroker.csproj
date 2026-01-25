@@ -9,12 +9,12 @@
   <PropertyGroup>
     <IsPackable>true</IsPackable>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <Version>0.0.1</Version>
+    <Version>0.0.3</Version>
     <Description>Minimalistic async wrapper around Coinbase Advanced Trade API.</Description>
     <Authors>artemiusgreat</Authors>
     <Copyright>indemos.com</Copyright>
     <PackageProjectUrl>http://indemos.com</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/artemiusgreat/TradierBroker</RepositoryUrl>
+    <RepositoryUrl>https://github.com/artemiusgreat/CoinbaseBroker</RepositoryUrl>
     <PackageTags>Coinbase</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>

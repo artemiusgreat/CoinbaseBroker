@@ -2,7 +2,7 @@ using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Tradier.Converters
+namespace Coinbase.Converters
 {
   public class MessageConverter<T> : JsonConverter<T>
   {

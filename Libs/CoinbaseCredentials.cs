@@ -7,7 +7,7 @@ namespace Coinbase
 {
   public class CoinbaseCredentials
   {
-    public static string Generate(string apiKey, string apiSecret, string uri)
+    public static string Generate(string apiKey, string apiSecret, string uri = null)
     {
       using (var code = ECDsa.Create())
       {
@@ -15,11 +15,10 @@ namespace Coinbase
         var secretBytes = Convert.FromBase64String(apiSecret);
         var content = new Dictionary<string, object>
         {
-          { "iss", "cdp" },
+          { "iss", "coinbase-cloud" },
           { "sub", apiKey },
           { "nbf", now - 5 },
-          { "exp", now + 120 },
-          { "uri", uri }
+          { "exp", now + 120 }
         };
 
         var extraHeaders = new Dictionary<string, object>
@@ -30,6 +29,11 @@ namespace Coinbase
         };
 
         code.ImportECPrivateKey(secretBytes, out _);
+
+        if (uri is not null)
+        {
+          content["uri"] = uri;
+        }
 
         return JWT.Encode(content, code, JwsAlgorithm.ES256, extraHeaders);
       }
